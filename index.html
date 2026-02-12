@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasa Urbana | Alta Cocina al Carbón</title>
+    <meta name="description" content="Restaurante de alta gama especializado en cortes premium cocinados al fuego de brasas reales">
+    
+    <!-- Preconexión y precarga para optimización -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/animations.css">
+    <link rel="stylesheet" href="style/responsive.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="cursor-light"></div>
+    
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">BRASA URBANA</span>
+                <div class="logo-fire"></div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#hero" class="nav-link">Inicio</a>
+                <a href="#about" class="nav-link">Experiencia</a>
+                <a href="#menu" class="nav-link">Menú</a>
+                <a href="#reservation" class="nav-link">Reservas</a>
+                <a href="#contact" class="nav-link">Contacto</a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Sección Hero con Video -->
+    <section class="hero" id="hero">
+        <div class="hero-video-container">
+            <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/videos/hero-meat-poster.jpg">
+                <source src="assets/videos/hero-meat.mp4" type="video/mp4">
+                <source src="assets/videos/hero-meat.webm" type="video/webm">
+                Tu navegador no soporta el elemento de video.
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="parallax-layer layer-1"></div>
+        <div class="parallax-layer layer-2"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title reveal-text">
+                <span class="line">No es solo carne,</span>
+                <span class="line">es el origen del fuego</span>
+            </h1>
+            <p class="hero-subtitle">Alta cocina al carbón en el corazón de la ciudad</p>
+            
+            <button class="cta-button vibrate" id="reservaBtn">
+                <span>Reserva Ahora</span>
+                <div class="fire-icon"></div>
+            </button>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+        
+        <!-- Control de volumen para el video -->
+        <div class="volume-control">
+            <button class="volume-btn" id="volumeBtn">
+                <svg class="volume-icon" viewBox="0 0 24 24">
+                    <path d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z"/>
+                </svg>
+            </button>
+            <input type="range" min="0" max="100" value="0" class="volume-slider" id="volumeSlider">
+        </div>
+    </section>
+    
+    <!-- Sección Social Proof -->
+    <section class="social-proof" id="social">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">La experiencia que define el sabor</h2>
+                <p class="section-subtitle">Únete a los que ya descubrieron el verdadero fuego</p>
+            </div>
+            
+            <div class="proof-cards">
+                <div class="proof-card">
+                    <div class="proof-icon">★</div>
+                    <div class="proof-content">
+                        <h3>4.9/5</h3>
+                        <p>Calificación en Google</p>
+                    </div>
+                </div>
+                
+                <div class="proof-card">
+                    <div class="proof-icon">👨‍🍳</div>
+                    <div class="proof-content">
+                        <h3>Chef Estrella</h3>
+                        <p>Premio Nacional 2023</p>
+                    </div>
+                </div>
+                
+                <div class="proof-card highlight">
+                    <div class="proof-icon">🔥</div>
+                    <div class="proof-content">
+                        <h3 id="viewers-count">42</h3>
+                        <p>personas están mirando este menú ahora</p>
+                    </div>
+                </div>
+                
+                <div class="proof-card warning">
+                    <div class="proof-icon">⏱️</div>
+                    <div class="proof-content">
+                        <h3 id="tables-count">3</h3>
+                        <p>mesas VIP disponibles para hoy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección Menú -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestro Fuego</h2>
+                <p class="section-subtitle">Cortes premium seleccionados y cocinados a la perfección</p>
+            </div>
+            
+            <div class="menu-carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Los platos se agregarán dinámicamente con JS -->
+                </div>
+                
+                <button class="carousel-btn prev-btn" id="prevBtn">‹</button>
+                <button class="carousel-btn next-btn" id="nextBtn">›</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección Reservas -->
+    <section class="booking-section" id="reservation">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Reserva Tu Experiencia</h2>
+                <p class="section-subtitle">Sigue estos simples pasos para garantizar tu mesa</p>
+            </div>
+            
+            <div class="booking-form-container">
+                <div class="booking-steps">
+                    <div class="step-indicator">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-label">Comensales</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Celebración</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-label">Tu Mesa</span>
+                        </div>
+                    </div>
+                    
+                    <form id="bookingForm" class="booking-form">
+                        <!-- Paso 1: Comensales -->
+                        <div class="form-step active" data-step="1">
+                            <h3 class="form-step-title">¿Cuántos son?</h3>
+                            <div class="guest-selector">
+                                <button type="button" class="guest-btn minus">-</button>
+                                <input type="number" id="guestCount" name="guestCount" min="1" max="12" value="2" readonly>
+                                <button type="button" class="guest-btn plus">+</button>
+                            </div>
+                            <button type="button" class="next-step">Siguiente</button>
+                        </div>
+                        
+                        <!-- Paso 2: Celebración -->
+                        <div class="form-step" data-step="2">
+                            <h3 class="form-step-title">¿Qué celebran?</h3>
+                            <div class="celebration-options">
+                                <label class="celebration-option">
+                                    <input type="radio" name="celebration" value="cena">
+                                    <span class="option-content">Cena Romántica</span>
+                                </label>
+                                <label class="celebration-option">
+                                    <input type="radio" name="celebration" value="negocios">
+                                    <span class="option-content">Negocios</span>
+                                </label>
+                                <label class="celebration-option">
+                                    <input type="radio" name="celebration" value="aniversario">
+                                    <span class="option-content">Aniversario</span>
+                                </label>
+                                <label class="celebration-option">
+                                    <input type="radio" name="celebration" value="familia">
+                                    <span class="option-content">En Familia</span>
+                                </label>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="prev-step">Atrás</button>
+                                <button type="button" class="next-step">Siguiente</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Paso 3: Mesa -->
+                        <div class="form-step" data-step="3">
+                            <h3 class="form-step-title">Elige tu experiencia</h3>
+                            <div class="table-options">
+                                <label class="table-option">
+                                    <input type="radio" name="table" value="standard">
+                                    <span class="option-content">
+                                        <span class="option-title">Mesa Estándar</span>
+                                        <span class="option-desc">Ambiente principal del restaurante</span>
+                                    </span>
+                                </label>
+                                <label class="table-option">
+                                    <input type="radio" name="table" value="chef">
+                                    <span class="option-content">
+                                        <span class="option-title">Mesa del Chef</span>
+                                        <span class="option-desc">Frente a la parrilla principal</span>
+                                    </span>
+                                </label>
+                                <label class="table-option">
+                                    <input type="radio" name="table" value="vip">
+                                    <span class="option-content">
+                                        <span class="option-title">Mesa VIP</span>
+                                        <span class="option-desc">Área privada con atención personalizada</span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="prev-step">Atrás</button>
+                                <button type="submit" class="submit-booking">Confirmar Reserva</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Confirmación -->
+                        <div class="form-step" data-step="4">
+                            <div class="confirmation">
+                                <div class="confirmation-icon">🔥</div>
+                                <h3 class="confirmation-title">¡Reserva Confirmada!</h3>
+                                <p class="confirmation-text">Te esperamos para una experiencia inolvidable al fuego.</p>
+                                <p class="confirmation-details" id="bookingDetails"></p>
+                                <button type="button" class="new-booking">Nueva Reserva</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">BRASA URBANA</div>
+                    <p class="footer-tagline">El fuego que transforma, el sabor que perdura</p>
+                </div>
+                
+                <div class="footer-info">
+                    <div class="info-column">
+                        <h4>Horarios</h4>
+                        <p>Martes a Domingo</p>
+                        <p>13:00 - 16:00 | 20:00 - 00:00</p>
+                    </div>
+                    <div class="info-column">
+                        <h4>Ubicación</h4>
+                        <p>Avenida del Fuego 42</p>
+                        <p>Distrito Brasa, Ciudad</p>
+                    </div>
+                    <div class="info-column">
+                        <h4>Contacto</h4>
+                        <p>+34 912 345 678</p>
+                        <p>info@brasaurbana.com</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="crafted-by">
+                    Crafted with fire by <span class="kodo">KODO</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/scroll-effects.js"></script>
+    <script src="js/booking-system.js"></script>
+</body>
+</html>
